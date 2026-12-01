@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.ElevenLabs.OpenApiClient" Version="11.0.165" />
-        <PackageReference Include="Soenneker.ElevenLabs.HttpClients" Version="11.0.186" />
+        <PackageReference Include="Soenneker.ElevenLabs.HttpClients" Version="11.0.187" />
     </ItemGroup>
 </Project>
