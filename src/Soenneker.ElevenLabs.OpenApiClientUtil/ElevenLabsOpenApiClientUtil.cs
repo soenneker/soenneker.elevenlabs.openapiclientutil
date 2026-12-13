@@ -19,9 +19,10 @@ public sealed class ElevenLabsOpenApiClientUtil : IElevenLabsOpenApiClientUtil
 
     public ElevenLabsOpenApiClientUtil(IElevenLabsOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<ElevenLabsOpenApiClient>(async token =>
+        _client = new AsyncSingleton<ElevenLabsOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IElevenLabsOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
