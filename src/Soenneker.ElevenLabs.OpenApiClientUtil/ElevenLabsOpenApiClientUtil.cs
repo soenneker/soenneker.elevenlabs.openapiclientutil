@@ -15,6 +15,7 @@ namespace Soenneker.ElevenLabs.OpenApiClientUtil;
 /// <inheritdoc cref="IElevenLabsOpenApiClientUtil" />
 public sealed class ElevenLabsOpenApiClientUtil : IElevenLabsOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<ElevenLabsOpenApiClient> _client;
 
     public ElevenLabsOpenApiClientUtil(IElevenLabsOpenApiHttpClient httpClientUtil)
@@ -24,7 +25,7 @@ public sealed class ElevenLabsOpenApiClientUtil : IElevenLabsOpenApiClientUtil
             var clientProvider = (IElevenLabsOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new ElevenLabsOpenApiClient(requestAdapter);
         });
